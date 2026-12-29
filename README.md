@@ -15,5 +15,6 @@ A small machine learning project by **Crispin Busane**.
 | `fdic_banks_2026Q3.csv` | The data |
 | `report.md` | Text of the report |
 | `make_report.py` | Turns `report.md` into a PDF |
+| `figures/` | Charts made by the notebook |
 
 *Work in progress.*
