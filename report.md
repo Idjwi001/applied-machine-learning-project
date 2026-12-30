@@ -31,3 +31,32 @@ I tried 2 to 8 groups. Two groups had the best silhouette score (0.277), but gav
 A score of 0.247 is low. The groups are different on average, but they overlap. About 6.7% of banks may fit another group better.
 
 ![Figure 1. How each group differs from the average bank (from the notebook).](figures/group_profiles.png)
+
+I also tested if the groups are stable. Other random starts gave almost the same groups (lowest match 0.99 out of 1). Using only half of the banks gave a match of 0.91 on average, and 0.73 at worst.
+
+## Interpretation for a Non-Technical Audience
+Imagine sorting 4,202 banks into three boxes, so that banks in the same box look alike.
+
+- **Steady lenders** (more than half of the banks) lend most of their money, earn good profits and control their costs.
+- **Investment-focused banks** are smaller. They lend less and keep more money in investments such as bonds.
+- **High-cost lenders** also lend a lot, but spend about 82 cents of every dollar they earn on running the bank. Little profit is left.
+
+The boxes are a helpful guide, not a strict rule. Many banks sit near the edge between two boxes. The result can help someone decide which banks to look at first, but it does not say that a bank is good, bad or safe.
+
+## Limitations and Potential Bias
+**Limits.** K-means will always create groups, even when the data has no clear ones (Jain, 2010). The low score shows that the borders are soft. The data also covers a single date, so a bank could change group later. Capping extreme values also hides how unusual some banks are.
+
+**Possible bias.** New banks often have high costs while they grow. In my results, 5.8% of the high-cost banks opened since 2015, against less than 1% in the other groups. Calling these banks "weak" would be unfair. The foreign branches are also missing, so the results do not speak for them.
+
+**What I did to reduce the risk.** I chose group names that describe and do not judge, checked the opening dates, and tested the groups on random halves of the data. Next, I would repeat the work on several dates and look at new banks separately. No decision about a bank should rely on its group alone.
+
+## References
+Federal Deposit Insurance Corporation. (2026). *Institution financial and regulatory data* [Data set]. Data.gov. Retrieved December 28, 2026, from https://catalog.data.gov/dataset/institution-financial-and-regulatory-data
+
+Jain, A. K. (2010). Data clustering: 50 years beyond K-means. *Pattern Recognition Letters, 31*(8), 651-666. https://doi.org/10.1016/j.patrec.2009.09.011
+
+Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53-65. https://doi.org/10.1016/0377-0427(87)90125-7
+
+scikit-learn developers. (n.d.-a). *Clustering*. scikit-learn. Retrieved December 28, 2026, from https://scikit-learn.org/stable/modules/clustering.html
+
+scikit-learn developers. (n.d.-b). *Preprocessing data*. scikit-learn. Retrieved December 28, 2026, from https://scikit-learn.org/stable/modules/preprocessing.html
